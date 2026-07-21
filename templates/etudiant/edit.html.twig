@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ etudiant.prenom }} {{ etudiant.nom }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ path('etudiant_index') }}" class="btn btn-sm btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:38px;height:38px;">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+            <h1 class="h3 mb-0">Modifier {{ etudiant.prenom }} {{ etudiant.nom }}</h1>
+            <p class="mb-0" style="font-size:0.9rem; color: var(--ink-muted);">Mettez à jour les informations de l'étudiant</p>
+        </div>
+    </div>
+
+    {{ include('etudiant/_form.html.twig') }}
+{% endblock %}

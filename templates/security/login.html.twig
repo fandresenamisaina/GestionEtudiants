@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion Administrateur{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .login-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 400px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    .login-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+    }
+
+    .login-icon i {
+        font-size: 1.4rem;
+        color: #60a5fa;
+    }
+
+    .input-group-text {
+        background-color: #fff;
+        border-right: none;
+        border-color: var(--border);
+        color: var(--ink-muted);
+    }
+
+    .form-control-login {
+        border-left: none;
+        border-color: var(--border);
+    }
+    .form-control-login:focus {
+        box-shadow: none;
+        border-color: var(--border);
+    }
+    .input-group:focus-within .input-group-text,
+    .input-group:focus-within .form-control-login {
+        border-color: var(--brand);
+    }
+
+    .btn-login {
+        background-color: var(--brand);
+        border-color: var(--brand);
+        border-radius: 8px;
+        padding: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+    .btn-login:hover {
+        background-color: var(--brand-dark);
+        border-color: var(--brand-dark);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="login-wrapper">
+    <div class="card login-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="login-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <h1 class="h4 mb-1 text-center fw-bold">Espace Administrateur</h1>
+            <p class="text-center mb-4" style="font-size: 0.9rem; color: var(--ink-muted);">
+                Connectez-vous pour gérer les étudiants
+            </p>
+
+            {% if error %}
+                <div class="alert alert-danger d-flex align-items-center gap-2 py-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span style="font-size: 0.9rem;">{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">EMAIL</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username"
+                               class="form-control form-control-login" placeholder="admin@ecole.mg"
+                               autocomplete="email" required autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label">MOT DE PASSE</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="_password" id="password"
+                               class="form-control form-control-login" placeholder="••••••••"
+                               autocomplete="current-password" required>
+                    </div>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button class="btn btn-login btn-primary w-100 text-white" type="submit">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
