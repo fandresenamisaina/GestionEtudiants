@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des étudiants{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .stat-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--brand-light);
+        color: var(--brand);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--ink);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+    }
+
+    .search-box {
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+    .search-box .input-group-text {
+        background: transparent;
+        border: none;
+        color: var(--ink-muted);
+    }
+    .search-box input {
+        border: none;
+        box-shadow: none;
+    }
+
+    .mini-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--brand-light);
+        color: var(--brand-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+    }
+
+    .badge-filiere-sm {
+        background: var(--brand-light);
+        color: var(--brand-dark);
+        border-radius: 6px;
+        padding: 0.25rem 0.65rem;
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h1 class="h3 mb-0">Liste des étudiants</h1>
+            <p class="mb-0" style="font-size:0.9rem; color: var(--ink-muted);">Gérez les inscriptions et les profils</p>
+        </div>
+        <a href="{{ path('etudiant_new') }}" class="btn btn-primary text-white">
+            <i class="bi bi-plus-lg me-1"></i> Ajouter un étudiant
+        </a>
+    </div>
+
+    <div class="stat-card mb-4" style="max-width: 260px;">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+            <div class="stat-number">{{ etudiants|length }}</div>
+            <div class="stat-label">{{ query ? 'Résultat(s) trouvé(s)' : 'Étudiant(s) inscrit(s)' }}</div>
+        </div>
+    </div>
+
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-8">
+            <div class="search-box input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="q" value="{{ query }}" class="form-control py-2"
+                       placeholder="Rechercher par nom, prénom, email ou filière...">
+            </div>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary text-white" type="submit">Rechercher</button>
+            {% if query %}
+                <a href="{{ path('etudiant_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            {% endif %}
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Email</th>
+                        <th>Filière</th>
+                        <th>Téléphone</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for etudiant in etudiants %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="mini-avatar">{{ etudiant.prenom|slice(0,1) }}{{ etudiant.nom|slice(0,1) }}</div>
+                                    <div>
+                                        <div class="fw-semibold">{{ etudiant.prenom }} {{ etudiant.nom }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="color: var(--ink-muted);">{{ etudiant.email }}</td>
+                            <td>
+                                {% if etudiant.filiere %}
+                                    <span class="badge-filiere-sm">{{ etudiant.filiere }}</span>
+                                {% else %}
+                                    <span style="color: var(--ink-muted);">—</span>
+                                {% endif %}
+                            </td>
+                            <td style="color: var(--ink-muted);">{{ etudiant.telephone ?: '—' }}</td>
+                            <td class="text-end pe-3">
+                                <a href="{{ path('etudiant_show', {id: etudiant.id}) }}" class="btn btn-sm btn-outline-secondary" title="Voir">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ path('etudiant_edit', {id: etudiant.id}) }}" class="btn btn-sm btn-outline-primary" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form action="{{ path('etudiant_delete', {id: etudiant.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Supprimer cet étudiant ?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ etudiant.id) }}">
+                                    <button class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5" style="color: var(--ink-muted);">
+                                <i class="bi bi-inbox" style="font-size:2rem;"></i>
+                                <p class="mb-0 mt-2">Aucun étudiant trouvé.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
