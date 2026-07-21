@@ -1,6 +1,6 @@
 # 🎓 GestionEtudiants
 
-Application web de **gestion des étudiants**, développée avec **Symfony**.
+Application web de **gestion des étudiants**, développée avec **Symfony 7.4** (PHP 8.2+).
 Elle permet à un administrateur authentifié de gérer une liste d'étudiants : ajout, modification, suppression, affichage et recherche.
 
 ---
@@ -22,12 +22,40 @@ N° **290** — L1A
 - 🔍 **Recherche** d'un étudiant (par nom, prénom, email, etc.)
 - 👁️ **Consultation détaillée** de la fiche d'un étudiant
 
+> ⚠️ L'accès à la gestion des étudiants (`/etudiants`) est **réservé aux administrateurs** (rôle `ROLE_ADMIN`). Toute personne non connectée est automatiquement redirigée vers la page de connexion.
+
+---
 
 ## 🔑 Compte administrateur par défaut
 
+Un compte administrateur est créé automatiquement lors de l'exécution des migrations :
+
+| Champ | Valeur |
+|---|---|
 | **Nom d'utilisateur (email)** | `admin@ecole.mg` |
 | **Mot de passe** | `MotDePasse123` |
 
+> 🔒 **Recommandation de sécurité** : changez ce mot de passe après la première connexion, notamment en environnement de production. Vous pouvez créer ou mettre à jour un compte administrateur à tout moment avec la commande :
+> ```bash
+> php bin/console app:create-admin votre-email@exemple.com VotreNouveauMotDePasse
+> ```
+
+---
+
+## 🛠️ Stack technique
+
+| Élément | Technologie |
+|---|---|
+| Framework | Symfony 7.4 |
+| Langage | PHP >= 8.2 |
+| Base de données | MySQL (via Doctrine ORM 3.6) |
+| Templates | Twig |
+| Formulaires | Symfony Form |
+| Authentification | Symfony Security Bundle |
+| Assets front | Symfony AssetMapper + Stimulus |
+| Tests | PHPUnit 11 |
+
+---
 
 ## 📁 Structure du projet
 
